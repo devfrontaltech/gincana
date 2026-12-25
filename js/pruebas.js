@@ -1,0 +1,37 @@
+// Aquí se configura todo. tipo: "palabra" | "codigo" | "reto" | "dados" | "regalo"
+// "pendiente" = minijuego sin programar (de momento se pasa con su respuesta)
+// respuesta: texto, o lista ["opcion 1", "opcion 2"]. Da igual mayúsculas y tildes.
+const CODIGO_MAESTRO = "2001"; // pasa cualquier prueba y valida las trampas
+
+const p = (tipo, texto, nota, extra = {}) => ({ tipo, texto, nota, respuesta: "CAMBIAR", pista: "", ...extra });
+const PRUEBAS = [ // el orden de la lista es el número de casilla
+  // Tramo 1: en casa
+  p("palabra","Adivina la película: en mi ciudad manda un león, en las ventanillas atienden perezosos y alguien muy pequeño demuestra que puede llevar placa.","",{respuesta:["zootropolis","zootropia","zootopia"],pista:"La protagonista tiene las orejas muy largas."}),
+  p("palabra","Nací entre huertos junto al Llobregat. Hoy me reconoces por mis bloques altos en fila, pero guardo una ermita mucho más vieja que ellos. La línea roja pasa a verme. ¿Qué barrio soy?","",{respuesta:"bellvitge",pista:"Un gran hospital lleva mi nombre."}),
+  p("palabra","Nací en Texas. Cacé demonios con mi hermano en un Impala negro durante quince temporadas y después fui un superhéroe nada ejemplar. ¿Quién soy? (el actor)","",{respuesta:["jensen ackles","jensen"],pista:"Fue Dean Winchester."}),
+  p("palabra","El cuervo ha adelantado cada letra tres pasos en el abecedario. Descifra: QDYLGDG","Cifrado César (+3)",{respuesta:"navidad",pista:"Retrocede tres letras: la D es una A."}),
+  p("pendiente","Une los puntos","Minijuego"),
+  p("pendiente","Juego de memoria","Minijuego"),
+  p("pendiente","Puzle con código en el reverso","Pasar la foto"),
+  p("regalo","¡Has desbloqueado tu primer regalo! Reclámalo a quien ha preparado tu senda.","Tener listo el regalo 1"),
+  // Tramo 2: por el pueblo
+  p("codigo","Llama a nuestra amiga Cris y pídele el código.","Dar el código a Cris",{respuesta:"X9K4M7Q2Z8P6R1T5"}),
+  p("codigo","Ve a La Gralla y consigue el código.","Dejar el código en La Gralla",{respuesta:"83917462"}),
+  p("codigo","Hay un QR que viaja contigo, donde duermen las maletas. Escanéalo y escribe su código.","QR 1 en el maletero del coche",{respuesta:"K7X29M4Q81"}),
+  p("palabra","¿Qué esconde esta silueta?","",{respuesta:"piano",imagen:"img/silueta.svg",pista:"Tiene teclas."}),
+  p("codigo","Algo nuevo se ha colado en tu monedero. Encuéntralo.","Meter el código en el monedero",{respuesta:"R8M3Z7K21Q"}),
+  p("codigo","Bajo tus sueños hay un escondite: mira dentro de la cama canapé, escanea el QR y escribe su código.","QR 2 dentro del canapé",{respuesta:"H0GW4RTZ93"}),
+  p("pendiente","Laberinto de la bola","Minijuego"),
+  p("reto","¡Trampa! Has de hacer:","Validar con el código maestro",{opciones:["10 flexiones","10 abdominales","10 sentadillas"]}),
+  p("regalo","¡Segundo regalo desbloqueado! Reclámalo.","Tener listo el regalo 2"),
+  // Tramo 3: vuelta a casa
+  p("palabra","Adivina la película: cinco hermanas, una madre empeñada en casarlas, un baile y un señor rico insoportable… al principio.","",{respuesta:"orgullo y prejuicio",pista:"La protagonista se llama Elizabeth Bennet."}),
+  p("palabra","Subí en un ascensor sin recordar ni mi nombre. Vivo rodeado de muros que se mueven y me atreví a pasar la noche entre ellos. ¿Cómo me llamo?","",{respuesta:"thomas",pista:"Corro en un laberinto."}),
+  p("palabra","Escucha. ¿A qué serie pertenece esta canción?","Poner el audio en audio/cancion.mp3",{respuesta:["one piece","onepiece"],audio:"audio/cancion.mp3",pista:"Piratas y un sombrero de paja."}),
+  p("dados","Saca 8 o más con los dados.","",{minimo:8}),
+  p("pendiente", "Traza el camino sin salirte", "Minijuego"),
+  p("pendiente", "Encuentra las diferencias", "Pasar las dos imágenes"),
+  p("pendiente", "La serpiente", "Minijuego"),
+  p("pendiente", "Puzle de la foto familiar", "Pasar la foto"),
+  p("regalo","Has completado la senda. ¡El gran regalo es tuyo!","Tener listo el regalo 3"),
+];
