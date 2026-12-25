@@ -13,9 +13,7 @@
 <body>
 <h1>La senda del norte</h1>
 <main id="board"><canvas id="bg" width="900" height="900"></canvas><div id="inner">
-  <div id="center"><button id="hoguera" aria-label="Abrir la prueba"><svg viewBox="0 0 100 100" aria-hidden="true">
-<g class="llama"><path fill="#d9481c" d="M50 6C66 30 80 44 74 64C68 84 32 84 26 64C22 48 34 42 36 30C44 38 44 40 46 46C54 34 54 20 50 6Z"/><path fill="#ffa62b" d="M50 34C62 48 68 58 62 70C56 80 42 80 37 70C33 60 42 54 44 46C48 52 50 52 50 56C55 50 53 42 50 34Z"/><path fill="#ffe58a" d="M50 56C58 65 57 75 50 76C43 75 42 66 50 56Z"/></g>
-<path stroke="#5a3418" stroke-width="9" stroke-linecap="round" d="M22 74L78 90M78 74L22 90"/></svg><i></i><i></i><i></i><b id="cuenta"></b></button></div>
+  <div id="center"><button id="hoguera" aria-label="Abrir la prueba"><canvas id="fuego" width="360" height="360"></canvas><b id="cuenta"></b></button></div>
   <div id="token"><svg viewBox="0 0 48 66" stroke="#17100c" stroke-width="1.5" stroke-linejoin="round">
 <ellipse cx="24" cy="59" rx="18" ry="6" fill="#26313a"/><ellipse cx="24" cy="56" rx="17" ry="5" fill="#e8f1f7"/>
 <path d="M12 25Q6 42 10 53L24 48L38 53Q42 40 36 25Z" fill="#27465c"/>
@@ -35,11 +33,14 @@
 <button id="cerrar" aria-label="Cerrar">✕</button>
 <h2 id="titulo"></h2><p id="texto"></p>
 <img id="imagen" alt="Silueta misteriosa" hidden><audio id="audio" controls hidden></audio><div id="dados" hidden></div>
+<div id="juego"></div>
 <input id="respuesta" placeholder="Tu respuesta" autocomplete="off" autocapitalize="off">
 <button id="ok"></button><button id="pista">Pista</button>
 <p id="aviso" aria-live="polite"></p>
 </div></div>
 <script src="js/pruebas.js"></script>
+<script src="js/juegos.js"></script>
 <script src="js/juego.js"></script>
+<script src="js/hoguera.js"></script>
 </body>
 </html>

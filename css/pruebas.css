@@ -16,3 +16,14 @@
 #cuenta{position:absolute;left:0;right:0;bottom:4%;font:800 18px "Grenze Gotisch",serif;color:#ffe9b0;text-shadow:0 1px 3px #000}
 #imagen{max-width:100%;max-height:200px}#audio{width:100%;margin-bottom:12px}
 #dados{font-size:80px;line-height:1.1}
+#hoguera{border:0;background:none;box-shadow:0 6px 14px #000b}
+#fuego{width:100%;height:100%;border-radius:50%;display:block}
+#juego{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:10px}
+#juego:empty{display:none}
+#juego canvas{width:100%;max-width:320px;touch-action:none;border:3px solid #6d4a24;border-radius:6px;background:#f3e3b8}
+.cartas,.piezas{display:grid;width:100%;max-width:300px;gap:5px}
+.cartas{grid-template-columns:repeat(4,1fr)}.piezas{grid-template-columns:repeat(3,1fr);gap:2px}
+#prueba .cartas button{aspect-ratio:1;margin:0;padding:0;font:30px "Noto Sans Runic",serif}
+#prueba .piezas button{aspect-ratio:1;margin:0;padding:0;border-radius:0;background-size:300% 300%}
+#prueba .piezas button.sel{outline:4px solid #ffd45a;z-index:1}
+.dorso{width:100%;max-width:300px;aspect-ratio:1;display:grid;place-items:center;background:#3d2813;color:#f5d990;font:800 40px "Grenze Gotisch",serif;border-radius:8px}
