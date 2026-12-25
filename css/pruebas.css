@@ -1,0 +1,8 @@
+#prueba{position:fixed;inset:0;z-index:4;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
+#prueba[hidden],#prueba [hidden]{display:none}
+#prueba>div{position:relative;width:100%;max-width:420px;max-height:100%;overflow:auto;padding:34px 22px 22px;text-align:center;color:#3d2813;background:radial-gradient(circle,#f8ebc6 50%,#cfae70);border:3px solid #6d4a24;border-radius:8px;box-shadow:0 0 30px #000}
+#prueba h2{font:800 30px "Grenze Gotisch",serif}
+#prueba p{margin:12px 0;font-size:19px}
+#prueba input{width:100%;font-size:18px;padding:10px;text-align:center;border:2px solid #6d4a24;border-radius:6px;background:#fffaeb;color:#3d2813;margin-bottom:12px}
+#prueba button{font:600 20px "Grenze Gotisch",serif;padding:8px 24px;margin:0 4px;border:2px solid #b99248;border-radius:6px 16px;background:#1b252e;color:#e9d9a8}
+#prueba #cerrar{position:absolute;top:6px;right:6px;margin:0;padding:2px 10px}
