@@ -40,3 +40,4 @@ h1::before{content:"ᛟ  ";font-family:"Noto Sans Runic",serif}h1::after{content
 .cell.on div{box-shadow:0 0 15px 6px #6ff0d0}
 #dice{border-color:#66717a;background:radial-gradient(circle,#1f4a55,#07141c 75%)}
 @keyframes pulse{50%{box-shadow:0 0 34px #6ff0d0aa,inset 0 0 20px #000}}
+#dice{border:7px solid #66717a;outline:2px solid #1b242c;box-shadow:0 0 0 1px #c3ced6,inset 0 0 0 2px #c3ced6,inset 0 5px 16px #000,0 6px 12px #000b}

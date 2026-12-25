@@ -17,3 +17,4 @@ body{background:linear-gradient(#03070e,#0d1c2b 60%,#2b4256);color:#e6f0f6;font-
 #pista{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));width:100%;opacity:.6;pointer-events:none}
 body.salir{opacity:0;transition:opacity .6s}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+.aurora{inset:-25%;width:150%;height:150%}
