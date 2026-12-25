@@ -9,14 +9,25 @@ function lienzo(p,h=300){
 const linea=(g,pts,ancho,color)=>{g.lineWidth=ancho;g.strokeStyle=color;g.lineCap=g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));g.stroke()};
 const punto=(g,x,y,r,color)=>{g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
 const JUEGOS={
-  puntos(caja,ganar){ // dibuja un drakkar
-    const P=[[30,190],[20,130],[50,165],[140,180],[140,40],[215,70],[220,140],[145,150],[250,175],[280,120],[270,200],[225,250],[80,250]];
+  puntos(caja,ganar){ // árbol de Navidad
+    const P=[[150,22],[160,48],[188,50],[166,68],[194,108],[174,108],[216,162],[190,160],[240,218],[206,218],[262,262],[170,262],[170,290],[130,290],[130,262],[38,262],[94,218],[60,218],[110,160],[84,162],[126,108],[106,108],[134,68],[112,50],[140,48]];
     const{c,g,xy}=lienzo(caja);let n=1,abajo=false;
-    const pintar=()=>{g.clearRect(0,0,300,300);linea(g,n==P.length+1?[...P,P[0]]:P.slice(0,n),4,'#7a2f22');
-      g.font='bold 13px serif';P.forEach(([x,y],i)=>{punto(g,x,y,6,i<n?'#7a2f22':'#3d2813');g.fillStyle='#3d2813';g.fillText(i+1,x+7,y-8)})};
+    const pintar=()=>{
+      const fin=n>P.length;g.clearRect(0,0,300,300);
+      if(fin){
+        g.save();g.beginPath();P.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));g.closePath();g.fillStyle='#1f6b42';g.fill();g.clip();
+        g.fillStyle='#6b421f';g.fillRect(125,262,50,30);g.fillStyle='#f4c542';g.fillRect(100,0,100,66);
+        linea(g,[[112,108],[190,130]],4,'#f4c542');linea(g,[[90,175],[215,205]],4,'#f4c542');linea(g,[[60,235],[230,255]],4,'#f4c542');
+        [[150,90],[135,140],[175,152],[115,195],[160,190],[195,200],[90,245],[150,232],[215,245]].forEach(([x,y],i)=>{punto(g,x,y,8,['#c22f3c','#3a86c8','#e8b847'][i%3]);punto(g,x-3,y-3,2,'#fff')});
+        g.restore();linea(g,[...P,P[0]],3,'#3d2813');
+      }else{
+        linea(g,P.slice(0,n),4,'#1f6b42');g.font='bold 12px serif';
+        P.forEach(([x,y],i)=>{punto(g,x,y,5,i<n?'#1f6b42':'#3d2813');g.fillStyle='#3d2813';g.fillText(i+1,x+(x<150?-16:7),y-5)});
+      }
+    };
     const tocar=e=>{if(!abajo||n>P.length)return;const[x,y]=xy(e),q=P[n%P.length];
-      if(Math.hypot(x-q[0],y-q[1])<18){n++;pintar();if(n>P.length)setTimeout(ganar,900)}};
-    c.onpointerdown=e=>{abajo=true;tocar(e)};c.onpointermove=tocar;c.onpointerup=()=>abajo=false;pintar();
+      if(Math.hypot(x-q[0],y-q[1])<15){n++;pintar();if(n>P.length)setTimeout(ganar,1800)}};
+    c.onpointerdown=e=>{abajo=true;tocar(e)};c.onpointermove=tocar;c.onpointerup=c.onpointercancel=()=>abajo=false;pintar();
   },
   memoria(caja,ganar){
     const runas=[...'ᚠᚢᚦᚨᚱᚲᚷᚹ'],m=el('div',caja);m.className='cartas';

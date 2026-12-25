@@ -133,11 +133,12 @@ function abrir(){
   $('#audio').hidden=!q.audio;if(q.audio)$('#audio').src=q.audio;
   $('#dados').hidden=q.tipo!='dados';$('#dados').textContent='⚀ ⚀';
   $('#pista').hidden=!q.pista;
-  $('#ok').textContent=q.tipo=='regalo'?'¡Lo tengo!':q.tipo=='dados'?'Tirar':q.tipo=='juego'?'Código maestro':'Comprobar';
+  $('#ok').textContent=q.tipo=='regalo'?'¡Lo tengo!':q.tipo=='dados'?'Tirar':'Comprobar';
+  $('#ok').hidden=q.tipo=='juego';
   modal.hidden=false;
   if(q.tipo=='juego')parar=JUEGOS[q.juego]($('#juego'),()=>{
     if(q.juego!='puzle')return superar();
-    $('#respuesta').hidden=false;$('#ok').textContent='Comprobar';$('#aviso').textContent='Escribe lo que ves en el reverso.';
+    $('#respuesta').hidden=false;$('#ok').hidden=false;$('#ok').textContent='Comprobar';$('#aviso').textContent='Escribe lo que ves en el reverso.';
     $('#juego').dataset.hecho=1;
   },q);
   delete $('#juego').dataset.hecho;
@@ -154,10 +155,6 @@ $('#ok').onclick=()=>{
   if(modal.hidden||busy)return;
   const q=PRUEBAS[pos],r=limpio($('#respuesta').value);
   if(q.tipo=='regalo')return superar();
-  if(q.tipo=='juego'&&!$('#juego').dataset.hecho){
-    if(prompt('Código maestro:')===CODIGO_MAESTRO)superar();
-    return;
-  }
   if(q.tipo=='dados'){
     if(r==CODIGO_MAESTRO)return superar();
     busy=true;$('#ok').disabled=true;
@@ -178,6 +175,10 @@ $('#ok').onclick=()=>{
 };
 $('#respuesta').onkeydown=e=>{if(e.key=='Enter')$('#ok').click()};
 $('#pista').onclick=()=>$('#aviso').textContent=PRUEBAS[pos].pista;
+$('#admin').onclick=()=>{
+  if(busy||modal.hidden)return;
+  if((prompt('Código de administrador:')||'').trim()===CODIGO_MAESTRO)superar();
+};
 $('#cerrar').onclick=()=>{if(busy)return;modal.hidden=true;cerrarJuego();$('#audio').pause()};
 $('#audio').onerror=()=>{if(!$('#audio').hidden)$('#aviso').textContent='Falta el archivo de audio.'};
 $('#tirar').onclick=abrir;
