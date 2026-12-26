@@ -27,7 +27,7 @@ const PRUEBAS = [ // el orden de la lista es el número de casilla
   // Tramo 3: vuelta a casa
   p("palabra","Adivina la película: cinco hermanas, una madre empeñada en casarlas, un baile y un señor rico insoportable… al principio.","",{respuesta:"orgullo y prejuicio",pista:"La protagonista se llama Elizabeth Bennet."}),
   p("palabra","Subí en un ascensor sin recordar ni mi nombre. Vivo rodeado de muros que se mueven y me atreví a pasar la noche entre ellos. ¿Cómo me llamo?","",{respuesta:"thomas",pista:"Corro en un laberinto."}),
-  p("palabra","Escucha. ¿A qué serie pertenece esta canción?","Poner el audio en audio/cancion.mp3",{respuesta:["one piece","onepiece"],audio:"audio/cancion.mp3",pista:"Piratas y un sombrero de paja."}),
+  p("palabra","Escucha con atención la canción que vas a oír. ¿Cómo se llama?","Poner yo la canción desde mi móvil",{respuesta:["one piece","onepiece"],pista:"Piratas y un sombrero de paja."}),
   p("dados","Saca 8 o más con los dados.","",{minimo:8}),
   p("juego","Sigue el camino de verde a rojo sin salirte ni levantar el dedo.","",{juego:"trazo"}),
   p("juego","Encuentra las 5 diferencias.","",{juego:"diferencias"}),
