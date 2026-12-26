@@ -13,7 +13,6 @@
 <body>
 <h1>La senda del norte</h1>
 <main id="board"><canvas id="bg" width="900" height="900"></canvas><div id="inner">
-  <div id="center"><button id="hoguera" aria-label="Abrir la prueba"><canvas id="fuego" width="360" height="360"></canvas><b id="cuenta"></b></button></div>
   <div id="token"><svg viewBox="0 0 48 66" stroke="#17100c" stroke-width="1.5" stroke-linejoin="round">
 <ellipse cx="24" cy="59" rx="18" ry="6" fill="#26313a"/><ellipse cx="24" cy="56" rx="17" ry="5" fill="#e8f1f7"/>
 <path d="M12 25Q6 42 10 53L24 48L38 53Q42 40 36 25Z" fill="#27465c"/>
@@ -23,8 +22,7 @@
 <path d="M7 14V54" stroke="#7a5230" stroke-width="3.5"/><path d="M8 16Q-2 12 1 28Q4 23 8 25Z" fill="#d5dde3"/>
 <circle cx="35" cy="39" r="12" fill="#8e2a22" stroke="#c9b184" stroke-width="2.5"/><path d="M35 27V51M23 39H47" stroke="#e3d6b4" stroke-width="3"/><circle cx="35" cy="39" r="4" fill="#aab4bc"/></svg></div>
 </div></main>
-<button id="tirar">¡Tirar dados!</button>
-<p id="msg" aria-live="polite">Tira los dados para empezar tu aventura.</p>
+<div id="barra"><button id="tirar">¡Tirar dados!</button><p id="msg" aria-live="polite">Tira los dados para empezar tu aventura.</p></div>
 <button id="reset">Nueva partida</button>
 <a href="index.html" style="color:inherit;font-size:13px">Volver a la historia</a>
 <footer>Iconos: game-icons.net, CC BY 3.0</footer>
@@ -42,7 +40,6 @@
 <script src="js/pruebas.js"></script>
 <script src="js/juegos.js"></script>
 <script src="js/juego.js"></script>
-<script src="js/hoguera.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>
