@@ -30,7 +30,7 @@ const PRUEBAS = [ // el orden de la lista es el número de casilla
   p("palabra","Escucha con atención la canción que vas a oír. ¿Cómo se llama?","Poner yo la canción desde mi móvil",{respuesta:["one piece","onepiece"],pista:"Piratas y un sombrero de paja."}),
   p("dados","Saca 8 o más con los dados.","",{minimo:8}),
   p("juego","Sigue el camino de verde a rojo sin salirte ni levantar el dedo.","",{juego:"trazo"}),
-  p("juego","Encuentra las 5 diferencias.","",{juego:"diferencias"}),
+  p("juego","Encuentra las 7 diferencias.","",{juego:"diferencias"}),
   p("juego","Alimenta a Jörmungandr, la serpiente.","",{juego:"serpiente",meta:10}),
   p("juego","Recompón el recuerdo y gíralo.","",{juego:"puzle",foto:"img/puzzle2.jpg",respuesta:"FAMILIA"}),
   p("regalo","Has completado la senda. ¡El gran regalo es tuyo!","Tener listo el regalo 3"),

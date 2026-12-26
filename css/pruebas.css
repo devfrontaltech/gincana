@@ -29,3 +29,7 @@
 .dorso{width:100%;max-width:300px;aspect-ratio:1;display:grid;place-items:center;background:#3d2813;color:#f5d990;font:800 40px "Grenze Gotisch",serif;border-radius:8px}
 #hoguera{background:url("../img/hoguera.png") center/100% no-repeat;box-shadow:0 0 28px #ff7a1a88}
 #prueba #admin{display:block;margin:14px auto 0;font-size:15px;padding:3px 12px;opacity:.8}
+#juego .foto{width:100%;overflow:auto;aspect-ratio:1152/804;flex:none;border:2px solid #6d4a24;border-radius:6px}
+#juego .foto canvas{display:block;width:100%;max-width:none;border:0;border-radius:0;touch-action:auto}
+#juego .foto.zoom canvas{width:250%}
+#prueba>div:has(.foto){max-width:560px;padding-left:8px;padding-right:8px}
