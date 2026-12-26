@@ -12,7 +12,7 @@ const PRUEBAS = [ // el orden de la lista es el número de casilla
   p("palabra","El cuervo ha adelantado cada letra tres pasos en el abecedario. Descifra: QDYLGDG","Cifrado César (+3)",{respuesta:"navidad",pista:"Retrocede tres letras: la D es una A."}),
   p("juego","Une los puntos en orden.","",{juego:"puntos"}),
   p("juego","Memoriza las runas y encuentra las parejas.","",{juego:"memoria"}),
-  p("juego","Completa el puzle (toca dos piezas para cambiarlas) y gíralo.","",{juego:"puzle",foto:"img/puzle1.svg",respuesta:"CUERVO"}),
+  p("juego","Completa el puzle (toca dos piezas para cambiarlas) y gíralo.","",{juego:"puzle",foto:"img/puzzle1.jpg",respuesta:"CUERVO"}),
   p("regalo","¡Has desbloqueado tu primer regalo! Reclámalo a quien ha preparado tu senda.","Tener listo el regalo 1"),
   // Tramo 2: por el pueblo
   p("codigo","Llama a nuestra amiga Cris y pídele el código.","Dar el código a Cris",{respuesta:"X9K4M7Q2Z8P6R1T5"}),
@@ -32,6 +32,6 @@ const PRUEBAS = [ // el orden de la lista es el número de casilla
   p("juego","Sigue el camino de verde a rojo sin salirte ni levantar el dedo.","",{juego:"trazo"}),
   p("juego","Encuentra las 5 diferencias.","",{juego:"diferencias"}),
   p("juego","Alimenta a Jörmungandr, la serpiente.","",{juego:"serpiente",meta:10}),
-  p("juego","Recompón el recuerdo y gíralo.","",{juego:"puzle",foto:"img/puzle2.svg",respuesta:"FAMILIA"}),
+  p("juego","Recompón el recuerdo y gíralo.","",{juego:"puzle",foto:"img/puzzle2.jpg",respuesta:"FAMILIA"}),
   p("regalo","Has completado la senda. ¡El gran regalo es tuyo!","Tener listo el regalo 3"),
 ];
