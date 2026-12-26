@@ -128,8 +128,12 @@ const JUEGOS={
         g.lineWidth=7;g.strokeStyle='#ffd400';
         for(const i of vistas){const[x,y,a,b]=D[i];g.beginPath();g.ellipse(x,y-ARRIBA,a,b,0,0,7);g.stroke()}
       };
-      img.onload=pintar;img.onerror=()=>info.textContent=`Falta img/diferencias${n}.jpg`;
-      img.src=`img/diferencias${n}.jpg`;vivos.push(pintar);
+      img.onload=pintar;
+      img.onerror=()=>{ // prueba .jpeg y, si no, .jpg
+        if(img.src.endsWith('.jpeg'))img.src=`img/diferencias${n}.jpg`;
+        else info.textContent=`Falta img/diferencias${n}.jpeg`;
+      };
+      img.src=`img/diferencias${n}.jpeg`;vivos.push(pintar);
       c.onclick=e=>{
         const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*1152/r.width,y=(e.clientY-r.top)*ALTO/r.height+ARRIBA;
         const i=D.findIndex(([p,q,a,b])=>((x-p)/(a+8))**2+((y-q)/(b+8))**2<=1);
