@@ -95,7 +95,7 @@ function place(){
   cells[i].scrollIntoView({block:'center',behavior:'smooth'});
 }
 const modal=$('#prueba');
-let parar;
+let parar,tirada;
 const cerrarJuego=()=>{if(parar)parar();parar=null;$('#juego').textContent=''};
 const test=+new URLSearchParams(location.search).get('casilla'); // juego.html?casilla=5 para probar
 if(test>0)pos=Math.min(test,PRUEBAS.length)-1;
@@ -115,7 +115,7 @@ function abrir(){
   }
   $('#imagen').hidden=!q.imagen;if(q.imagen)$('#imagen').src=q.imagen;
   $('#audio').hidden=!q.audio;if(q.audio)$('#audio').src=q.audio;
-  $('#dados').hidden=q.tipo!='dados';$('#dados').textContent='⚀ ⚀';
+  $('#dados').hidden=q.tipo!='dados';if(q.tipo=='dados')tirada=crearDados($('#dados'));
   $('#pista').hidden=!q.pista;
   $('#ok').textContent=q.tipo=='regalo'?'¡Lo tengo!':q.tipo=='dados'?'Tirar':'Comprobar';
   $('#ok').hidden=q.tipo=='juego';
@@ -142,16 +142,12 @@ $('#ok').onclick=()=>{
   if(q.tipo=='regalo')return superar();
   if(q.tipo=='dados'){
     if(r==CODIGO_MAESTRO)return superar();
-    busy=true;$('#ok').disabled=true;
-    let a,b,n=0;
-    const giro=setInterval(()=>{
-      a=Math.floor(Math.random()*6);b=Math.floor(Math.random()*6);
-      $('#dados').textContent='⚀⚁⚂⚃⚄⚅'[a]+' '+'⚀⚁⚂⚃⚄⚅'[b];
-      if(++n<12)return;
-      clearInterval(giro);busy=false;$('#ok').disabled=false;
-      $('#aviso').textContent=`Has sacado ${a+b+2}.`+(a+b+2>=q.minimo?' ¡Superado!':' ¡Vuelve a tirar!');
-      if(a+b+2>=q.minimo)setTimeout(superar,1200);
-    },90);
+    busy=true;$('#ok').disabled=true;$('#aviso').textContent='';
+    tirada().then(([a,b])=>{
+      const vale=a+b>=q.minimo;
+      $('#aviso').textContent=`Has sacado ${a} + ${b} = ${a+b}.`+(vale?' ¡Superado!':' ¡Vuelve a tirar!');
+      setTimeout(()=>{busy=false;$('#ok').disabled=false;if(vale)superar()},vale?1300:0);
+    });
     return;
   }
   const validas=q.tipo=='reto'?[]:[].concat(q.respuesta);

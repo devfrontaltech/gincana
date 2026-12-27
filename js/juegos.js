@@ -169,3 +169,56 @@ const JUEGOS={
     return()=>clearInterval(t);
   }
 };
+
+// Dos dados 3D de 20 caras, numerados del 1 al 6. Devuelve una función que los tira.
+function crearDados(caja){
+  caja.textContent='';caja.style.cssText='display:flex;justify-content:center;gap:8px';
+  const P=(1+Math.sqrt(5))/2,V=[];
+  for(const a of[-1,1])for(const b of[-P,P])V.push([0,a,b],[a,b,0],[b,0,a]);
+  const resta=(a,b)=>a.map((v,i)=>v-b[i]),esc=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const uno=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
+  const cruz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const junto=(a,b)=>Math.abs(Math.hypot(...resta(V[a],V[b]))-2)<.01;
+  const caras=[];
+  for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)for(let k=j+1;k<12;k++)if(junto(i,j)&&junto(j,k)&&junto(i,k)){
+    const c=[0,1,2].map(n=>(V[i][n]+V[j][n]+V[k][n])/3);
+    caras.push({v:[i,j,k],c,u:uno(resta(V[i],c)),n:uno(c),val:caras.length%6+1});
+  }
+  const ap=(M,v)=>M.map(r=>esc(r,v));
+  const mul=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+  const giro=([x,y,z],a)=>{const c=Math.cos(a),s=Math.sin(a),t=1-c;
+    return[[t*x*x+c,t*x*y-s*z,t*x*z+s*y],[t*x*y+s*z,t*y*y+c,t*y*z-s*x],[t*x*z-s*y,t*y*z+s*x,t*z*z+c]]};
+  const deFrente=f=>[cruz(f.u,f.n),f.u,f.n];
+  const dados=[275,195].map((tono,i)=>{
+    const cv=document.createElement('canvas');cv.width=cv.height=240;cv.style.width='46%';cv.style.maxWidth='150px';caja.append(cv);
+    return{g:cv.getContext('2d'),tono,M:deFrente(caras[i*7+5])};
+  });
+  function pintar(d,alto){
+    const g=d.g,S=240,k=50,cy=140-alto;g.clearRect(0,0,S,S);
+    g.fillStyle=`rgba(0,0,0,${.4-alto/250})`;g.beginPath();g.ellipse(120,222,70-alto/2,12,0,0,7);g.fill();
+    const pts=V.map(v=>ap(d.M,v)).map(([a,b])=>[120+a*k,cy-b*k]);
+    for(const f of caras){
+      const n=ap(d.M,f.n);if(n[2]<=0)continue;
+      const luz=Math.max(0,esc(n,uno([-.5,.7,.6])));
+      g.beginPath();f.v.forEach((v,i)=>g[i?'lineTo':'moveTo'](...pts[v]));g.closePath();
+      g.fillStyle=`hsl(${d.tono},62%,${14+luz*46}%)`;g.fill();
+      g.strokeStyle='#ffe29a';g.lineWidth=3;g.lineJoin='round';g.stroke();
+      const c=ap(d.M,f.c),u=ap(d.M,f.u),frente=n[2]>.98;
+      g.save();g.translate(120+c[0]*k,cy-c[1]*k);g.rotate(Math.atan2(u[0],u[1]));g.scale(n[2],n[2]);
+      g.fillStyle=frente?'#fff':'#ffe9b0aa';g.font=`900 ${frente?40:22}px serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(f.val,0,3);g.restore();
+    }
+  }
+  dados.forEach(d=>pintar(d,0));
+  return()=>Promise.all(dados.map(d=>new Promise(listo=>{
+    const valor=1+Math.floor(Math.random()*6),opciones=caras.filter(f=>f.val==valor);
+    const final=deFrente(opciones[Math.floor(Math.random()*opciones.length)]);
+    const eje=uno([Math.random()-.5,Math.random()-.5,Math.random()-.5]);
+    const vueltas=(3+Math.random()*2)*Math.PI*2,dura=1500+Math.random()*400,t0=performance.now();
+    (function paso(){
+      const p=Math.min(1,(performance.now()-t0)/dura);
+      d.M=mul(giro(eje,vueltas*Math.pow(1-p,3)),final);
+      pintar(d,Math.abs(Math.sin(p*Math.PI*4))*60*(1-p)); // botes
+      if(p<1)requestAnimationFrame(paso);else listo(valor);
+    })();
+  })));
+}
