@@ -18,7 +18,7 @@ const PRUEBAS = [ // el orden de la lista es el número de casilla
   p("codigo","Llama a nuestra amiga Cris y pídele el código.","Dar el código a Cris",{respuesta:"X9K4M7Q2Z8P6R1T5"}),
   p("codigo","Ve a La Gralla y consigue el código.","Dejar el código en La Gralla",{respuesta:"83917462"}),
   p("codigo","Hay un QR que viaja contigo, donde duermen las maletas. Escanéalo y escribe su código.","QR 1 en el maletero del coche",{respuesta:"K7X29M4Q81"}),
-  p("palabra","¿Qué esconde esta silueta?","",{respuesta:"piano",imagen:"img/silueta.svg",pista:"Tiene teclas."}),
+  p("palabra","¿Qué esconde esta silueta?","",{respuesta:"gnomo",imagen:"img/gnomo.png",pista:"Es pequeñito y da mal rollo"}),
   p("codigo","Algo nuevo se ha colado en tu monedero. Encuéntralo.","Meter el código en el monedero",{respuesta:"R8M3Z7K21Q"}),
   p("codigo","Bajo tus sueños hay un escondite: mira dentro de la cama canapé, escanea el QR y escribe su código.","QR 2 dentro del canapé",{respuesta:"H0GW4RTZ93"}),
   p("juego","Lleva la bola hasta la marca verde. Inclina el móvil o arrástrala con el dedo.","",{juego:"laberinto"}),
