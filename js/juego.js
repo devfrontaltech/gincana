@@ -89,8 +89,8 @@ function place(){
   ficha.style.cssText=`left:${x-T*.4}px;top:${y-T*.95}px;width:${T*.8}px;height:${T*1.1}px`;
   cells.forEach((c,n)=>c.classList.toggle('on',n==i));
   const fin=pos>LAST;
-  $('#tirar').disabled=fin;
-  $('#tirar').textContent=fin?'¡Senda completada!':`Abrir casilla ${pos+1}`;
+  $('#tirar').disabled=false;
+  $('#tirar').textContent=fin?'Ver el final':`Abrir casilla ${pos+1}`;
   msg(fin?'Has llegado al final de la senda.':`Superadas ${pos} de ${N}.`);
   cells[i].scrollIntoView({block:'center',behavior:'smooth'});
 }
@@ -100,7 +100,8 @@ const cerrarJuego=()=>{if(parar)parar();parar=null;$('#juego').textContent=''};
 const test=+new URLSearchParams(location.search).get('casilla'); // juego.html?casilla=5 para probar
 if(test>0)pos=Math.min(test,PRUEBAS.length)-1;
 function abrir(){
-  if(busy||pos>LAST)return;
+  if(busy)return;
+  if(pos>LAST){location.href='final.html';return}
   const q=PRUEBAS[pos],escribe=!['regalo','dados','juego'].includes(q.tipo);
   cerrarJuego();
   $('#titulo').textContent=q.tipo=='regalo'?'¡Un regalo!':`Casilla ${pos+1}`;
@@ -132,6 +133,7 @@ async function superar(){
   pos++;guardar();
   await wait(400);place();
   if(pos>LAST)for(let i=0;i<8;i++){burst(cells[Math.floor(Math.random()*cells.length)],45,Math.random()*360,5);await wait(250)}
+  if(pos>LAST){await wait(600);location.href='final.html'}
   busy=false;
 }
 $('#ok').onclick=()=>{
