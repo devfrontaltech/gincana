@@ -1,5 +1,5 @@
 // Texto de la pantalla final. Usa \n para saltos de línea.
 const FINAL = {
-  titulo: "Has completado la senda",
-  texto: "Cada paso de este camino era una excusa para verte sonreír.\n\nGracias por recorrerlo conmigo.\n¡Feliz Navidad!"
+  titulo: "¿Has completado el juego!",
+  texto: "Para lo mejor que tengo.\n\nEspero que te haya gustado.\n¡Feliz Navidad, terroncito de azúcar!"
 };
