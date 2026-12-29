@@ -1,0 +1,43 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh;background:linear-gradient(#0003,#0008),repeating-linear-gradient(90deg,transparent 0 88px,#1b0d05 88px 91px),repeating-linear-gradient(91deg,#5a3319 0 7px,#4a2913 7px 13px,#63391d 13px 22px);color:#f3e1b5;font-family:Alegreya,Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:max(8px,env(safe-area-inset-top)) 6px max(8px,env(safe-area-inset-bottom));user-select:none;overflow-x:hidden}
+h1,#tirar,#reset{font-family:Cinzel,Georgia,serif;background:linear-gradient(#4b2d17,#24130a);border:2px solid #b99248;box-shadow:inset 0 0 0 2px #24130a,inset 0 0 0 3px #b9924888,0 5px 10px #000a;color:#f5d990;text-shadow:0 2px 2px #000}
+h1{font-size:clamp(17px,5.2vw,28px);padding:7px 18px;border-radius:4px 16px}
+#board{--s:min(calc(100vw - 12px),calc(100vh - 220px),640px);width:var(--s);height:var(--s);min-width:300px;min-height:300px;position:relative;border-radius:5px;box-shadow:0 14px 30px #000c;background:#d8bd84}
+@supports(height:100dvh){#board{--s:min(calc(100vw - 12px),calc(100dvh - 220px),640px)}}
+#bg{position:absolute;inset:0;width:100%;height:100%;border-radius:5px}
+#inner{position:absolute;inset:7%}
+.cell{position:absolute;width:14.2857%;height:14.2857%;padding:1px}
+.cell div{position:relative;width:100%;height:100%;border-radius:3px;display:grid;place-items:center;font:600 clamp(14px,4.4vw,25px) Alegreya,Georgia,serif;color:#3d2813;background:radial-gradient(circle,#f8ebc6 40%,#d9bd83);border:1px solid #6d5532;box-shadow:inset 0 0 0 2px #fff5d6aa,inset 0 0 0 3px #a98d5c88,0 2px 3px #0008}
+.cell div.s{background:radial-gradient(circle,var(--a),#2b1c10)}
+.cell svg{width:82%;height:82%;fill:#f6e2ae;filter:drop-shadow(0 2px 1px #000b)}
+.cell small{position:absolute;right:3px;bottom:0;font-size:10px;color:#fff3cf;text-shadow:0 1px 2px #000}
+.cell.on div{box-shadow:0 0 14px 5px #ffd45a;z-index:2}
+#center{position:absolute;left:28.57%;top:28.57%;width:42.86%;height:42.86%;padding:2px}
+#dice{width:100%;height:100%;border-radius:50%;border:9px ridge #9a6c34;outline:2px solid #2d190b;background:radial-gradient(circle,#8d2433,#3f0b14 75%);box-shadow:inset 0 5px 16px #000,0 6px 12px #000b;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#dice canvas{width:50%;aspect-ratio:1;filter:drop-shadow(0 6px 4px #000a)}
+button:focus-visible{outline:3px solid #fff!important}
+#tirar{font-size:20px;font-weight:900;padding:9px 34px;border-radius:6px 18px}
+#tirar:disabled{filter:grayscale(.7) brightness(.7)}
+#token{position:absolute;width:14.2857%;height:14.2857%;pointer-events:none;z-index:3;transition:left .24s,top .24s}
+#token svg{position:absolute;left:0;bottom:12%;width:100%;height:140%;filter:drop-shadow(3px 4px 2px #000b)}
+#token.hop svg{animation:hop .26s ease-out}
+@keyframes hop{50%{transform:translateY(-35%)}}
+#msg{min-height:40px;text-align:center;font-size:16px;max-width:560px;text-shadow:0 2px 3px #000}
+#reset{font-size:12px;padding:5px 14px;border-radius:5px}
+footer{font-size:10px;opacity:.6}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Norte */
+body{background:linear-gradient(#0206,#020a),repeating-linear-gradient(90deg,transparent 0 88px,#05070a 88px 91px),repeating-linear-gradient(91deg,#231a17 0 7px,#1a1412 7px 13px,#2b201b 13px 22px);color:#dce7ee}
+h1,#tirar,#reset{font-family:"Grenze Gotisch",Cinzel,serif;background:linear-gradient(#2b3844,#10171e);border-color:#8d9ba6;box-shadow:inset 0 0 0 2px #10171e,inset 0 0 0 3px #b9924899,0 5px 10px #000c;color:#e9d9a8}
+h1{font-size:clamp(22px,7vw,34px)}
+h1::before{content:"ᛟ  ";font-family:"Noto Sans Runic",serif}h1::after{content:"  ᛟ";font-family:"Noto Sans Runic",serif}
+#tirar{font-size:23px}
+.cell div{font-family:"Grenze Gotisch",serif;color:#15212c;background:radial-gradient(circle at 40% 30%,#dfe6e8,#8d9ba4);border-color:#27343e;box-shadow:inset 0 0 0 2px #fff6,0 -1px 0 1px #f4faff,0 3px 5px #000b}
+.cell div.s{background:radial-gradient(circle,var(--a),#0b1016)}
+.cell i{position:absolute;top:0;left:3px;font:normal 10px "Noto Sans Runic",serif;color:#7a2f22}
+.cell svg{fill:#dcecf3}
+.cell.on div{box-shadow:0 0 15px 6px #6ff0d0}
+#dice{border-color:#66717a;background:radial-gradient(circle,#1f4a55,#07141c 75%)}
+@keyframes pulse{50%{box-shadow:0 0 34px #6ff0d0aa,inset 0 0 20px #000}}
+#dice{border:7px solid #66717a;outline:2px solid #1b242c;box-shadow:0 0 0 1px #c3ced6,inset 0 0 0 2px #c3ced6,inset 0 5px 16px #000,0 6px 12px #000b}
